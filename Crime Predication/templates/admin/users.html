@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+        <ul class="sidebar-nav">
+            <li><a href="{{ url_for('admin_dashboard') }}"
+                    class="{{ 'active' if active_page == 'dashboard' else '' }}"><i class="fas fa-chart-line"></i>
+                    Analytics</a></li>
+            <li><a href="{{ url_for('admin_users') }}" class="{{ 'active' if active_page == 'users' else '' }}"><i
+                        class="fas fa-users"></i> User Details</a></li>
+            <li><a href="{{ url_for('admin_reports') }}" class="{{ 'active' if active_page == 'reports' else '' }}"><i
+                        class="fas fa-file-alt"></i> System Reports</a></li>
+            <li><a href="{{ url_for('admin_settings') }}" class="{{ 'active' if active_page == 'settings' else '' }}"><i
+                        class="fas fa-cog"></i> Model Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>User Management & Reports</h2>
+            <div style="color: var(--text-muted);">Total Registered Users: <strong>{{ users|length }}</strong></div>
+        </header>
+
+        <div class="glass-card">
+            <table style="width: 100%; border-collapse: collapse; color: var(--text-main);">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--glass-border); text-align: left;">
+                        <th style="padding: 1rem;">ID</th>
+                        <th style="padding: 1rem;">Username</th>
+                        <th style="padding: 1rem;">Email</th>
+                        <th style="padding: 1rem;">Role</th>
+                        <th style="padding: 1rem;">Registered Date</th>
+                        <th style="padding: 1rem;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.3s;">
+                        <td style="padding: 1rem;">#{{ user.id }}</td>
+                        <td style="padding: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div
+                                    style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                                    {{ user.username[0]|upper }}
+                                </div>
+                                {{ user.username }}
+                            </div>
+                        </td>
+                        <td style="padding: 1rem; color: var(--text-muted);">{{ user.email }}</td>
+                        <td style="padding: 1rem;">
+                            <span class="keyword-tag"
+                                style="background: {{ 'rgba(245, 158, 11, 0.2)' if user.role == 'admin' else 'rgba(59, 130, 246, 0.2)' }};">
+                                {{ user.role|capitalize }}
+                            </span>
+                        </td>
+                        <td style="padding: 1rem; color: var(--text-muted);">{{ user.created_at.strftime('%Y-%m-%d') }}
+                        </td>
+                        <td style="padding: 1rem;">
+                            <span style="color: var(--accent);"><i class="fas fa-circle"
+                                    style="font-size: 0.6rem; margin-right: 5px;"></i> Active</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

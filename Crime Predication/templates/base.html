@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrimeGuard AI | Explainable Crime Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <nav>
+        <a href="{{ url_for('index') }}" class="logo">
+            <i class="fas fa-shield-halved"></i>
+            CrimeGuard AI
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            {% if current_user.is_authenticated %}
+            {% if current_user.role == 'admin' %}
+            <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+            {% else %}
+            <li><a href="{{ url_for('user_dashboard') }}">My Dashboard</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('logout') }}" class="btn-premium">Logout</a></li>
+            {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('register') }}" class="btn-premium">Register</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="content">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div
+            style="padding: 1rem; background: rgba(245, 158, 11, 0.2); border-left: 5px solid var(--accent); margin-bottom: 1rem; color: white;">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer style="padding: 3rem 10%; text-align: center; border-top: 1px solid var(--glass-border); margin-top: 4rem;">
+        <p style="color: var(--text-muted);">&copy; 2026 CrimeGuard AI Research Survey Portal. Built with Flask &
+            Explainable AI.</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

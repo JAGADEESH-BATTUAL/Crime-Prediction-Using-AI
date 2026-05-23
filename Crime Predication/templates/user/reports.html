@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h3><i class="fas fa-user"></i> User Portal</h3>
+        <ul class="sidebar-nav">
+            <li><a href="{{ url_for('user_dashboard') }}" class="{{ 'active' if active_page == 'overview' else '' }}"><i
+                        class="fas fa-home"></i> Overview</a></li>
+            <li><a href="{{ url_for('user_hotspots') }}" class="{{ 'active' if active_page == 'hotspots' else '' }}"><i
+                        class="fas fa-map-marked-alt"></i> Crime Hotspots</a></li>
+            <li><a href="{{ url_for('user_alerts') }}" class="{{ 'active' if active_page == 'alerts' else '' }}"><i
+                        class="fas fa-bell"></i> Safety Alerts</a></li>
+            <li><a href="{{ url_for('user_reports') }}" class="{{ 'active' if active_page == 'reports' else '' }}"><i
+                        class="fas fa-history"></i> My Reports</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>Community Incident Reports in <span style="color: var(--accent);">{{ current_user.location }}</span>
+            </h2>
+        </header>
+
+        <div class="glass-card">
+            <table style="width: 100%; border-collapse: collapse; color: var(--text-main);">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--glass-border); text-align: left;">
+                        <th style="padding: 1rem;">Type</th>
+                        <th style="padding: 1rem;">Location</th>
+                        <th style="padding: 1rem;">Date</th>
+                        <th style="padding: 1rem;">Severity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 1rem;">{{ report.type }}</td>
+                        <td style="padding: 1rem;">{{ report.location }}</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">{{ report.timestamp.strftime('%Y-%m-%d') }}
+                        </td>
+                        <td style="padding: 1rem;">
+                            <div style="display: flex; gap: 5px;">
+                                {% for i in range(5) %}
+                                <i class="fas fa-star"
+                                    style="font-size: 0.7rem; color: {{ 'var(--accent)' if i < report.severity else 'var(--text-muted)' }};"></i>
+                                {% endfor %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

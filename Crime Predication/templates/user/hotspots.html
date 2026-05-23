@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h3><i class="fas fa-user"></i> User Portal</h3>
+        <ul class="sidebar-nav">
+            <li><a href="{{ url_for('user_dashboard') }}" class="{{ 'active' if active_page == 'overview' else '' }}"><i
+                        class="fas fa-home"></i> Overview</a></li>
+            <li><a href="{{ url_for('user_hotspots') }}" class="{{ 'active' if active_page == 'hotspots' else '' }}"><i
+                        class="fas fa-map-marked-alt"></i> Crime Hotspots</a></li>
+            <li><a href="{{ url_for('user_alerts') }}" class="{{ 'active' if active_page == 'alerts' else '' }}"><i
+                        class="fas fa-bell"></i> Safety Alerts</a></li>
+            <li><a href="{{ url_for('user_reports') }}" class="{{ 'active' if active_page == 'reports' else '' }}"><i
+                        class="fas fa-history"></i> My Reports</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>Regional Crime Hotspots in <span style="color: var(--accent);">{{ current_user.location }}</span></h2>
+        </header>
+
+        <div class="stats-grid">
+            <div class="glass-card" style="grid-column: span 2;">
+                <h4>Top 5 High-Risk Areas</h4>
+                <div style="margin-top: 2rem;">
+                    {% for location, count in hotspots %}
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>{{ location }}</span>
+                            <span style="color: var(--accent);">{{ count }} Incidents</span>
+                        </div>
+                        <div style="height: 10px; background: rgba(255,255,255,0.05); border-radius: 5px;">
+                            <div
+                                style="height: 100%; width: {{ (count / hotspots[0][1] * 100)|int }}%; background: var(--accent); border-radius: 5px;">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

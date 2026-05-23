@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+        <ul class="sidebar-nav">
+            <li><a href="{{ url_for('admin_dashboard') }}"
+                    class="{{ 'active' if active_page == 'dashboard' else '' }}"><i class="fas fa-chart-line"></i>
+                    Analytics</a></li>
+            <li><a href="{{ url_for('admin_users') }}" class="{{ 'active' if active_page == 'users' else '' }}"><i
+                        class="fas fa-users"></i> User Details</a></li>
+            <li><a href="{{ url_for('admin_reports') }}" class="{{ 'active' if active_page == 'reports' else '' }}"><i
+                        class="fas fa-file-alt"></i> System Reports</a></li>
+            <li><a href="{{ url_for('admin_settings') }}" class="{{ 'active' if active_page == 'settings' else '' }}"><i
+                        class="fas fa-cog"></i> Model Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>System Audit & Incident Reports</h2>
+            <div style="color: var(--text-muted);">Current Date: <strong>{{ datetime.now().strftime('%Y-%m-%d') if
+                    datetime else '2026-02-05' }}</strong></div>
+        </header>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+            <div class="glass-card" style="text-align: center;">
+                <h2 style="color: var(--accent);">{{ total }}</h2>
+                <p style="color: var(--text-muted);">Total records</p>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <h2 style="color: #3b82f6;">{{ actual }}</h2>
+                <p style="color: var(--text-muted);">Actual Incidents</p>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <h2 style="color: #f59e0b;">{{ predicted }}</h2>
+                <p style="color: var(--text-muted);">AI Predictions</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h4>Recent System Activity / Incident Logs</h4>
+            <div style="margin-top: 1.5rem; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; color: var(--text-main);">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--glass-border); text-align: left;">
+                            <th style="padding: 1rem;">Timestamp</th>
+                            <th style="padding: 1rem;">Type</th>
+                            <th style="padding: 1rem;">Location</th>
+                            <th style="padding: 1rem;">Status</th>
+                            <th style="padding: 1rem;">Risk Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in incidents %}
+                        <tr style="border-bottom: 1px solid var(--glass-border);">
+                            <td style="padding: 1rem; color: var(--text-muted);">{{ item.timestamp.strftime('%Y-%m-%d
+                                %H:%M') }}</td>
+                            <td style="padding: 1rem;">{{ item.type }}</td>
+                            <td style="padding: 1rem;">{{ item.location }}</td>
+                            <td style="padding: 1rem;">
+                                {% if item.is_actual %}
+                                <span style="color: #3b82f6;"><i class="fas fa-check-circle"></i> Actual</span>
+                                {% else %}
+                                <span style="color: #f59e0b;"><i class="fas fa-robot"></i> Predicted</span>
+                                {% endif %}
+                            </td>
+                            <td
+                                style="padding: 1rem; font-weight: bold; color: {{ '#ef4444' if item.predicted_risk > 0.7 else 'var(--accent)' }}">
+                                {{ (item.predicted_risk * 100)|int }}%
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

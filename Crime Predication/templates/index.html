@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Explainable AI for Future Crime Prevention</h1>
+    <p>A Survey Focused on Trustworthy, Transparent, and Responsible Machine Learning Models in Law Enforcement.</p>
+    <div style="display: flex; gap: 1rem;">
+        <a href="{{ url_for('register') }}" class="btn-premium">Get Started</a>
+        <a href="#abstract" class="btn-premium"
+            style="background: rgba(255,255,255,0.05); border: 1px solid var(--accent);">Learn More</a>
+    </div>
+</section>
+
+<section id="abstract" class="survey-section">
+    <div class="glass-card">
+        <h2>Abstract</h2>
+        <p>
+            Crime prediction using artificial intelligence (AI) has gained significant attention due to the increasing
+            availability of large-scale crime and socio-economic datasets.
+            Traditional black-box machine learning and deep learning models often achieve high accuracy but lack
+            transparency, making them unsuitable for high-stakes decision-making in law enforcement.
+        </p>
+        <p>
+            This survey provides a comprehensive review of AI-based crime prediction techniques with a specific focus on
+            explainable artificial intelligence (XAI) models.
+            The paper categorizes existing methods into statistical models, classical machine learning, deep learning,
+            and hybrid approaches.
+        </p>
+        <div style="margin-top: 1rem;">
+            <span class="keyword-tag">Crime Prediction</span>
+            <span class="keyword-tag">Artificial Intelligence</span>
+            <span class="keyword-tag">XAI</span>
+            <span class="keyword-tag">Machine Learning</span>
+            <span class="keyword-tag">Deep Learning</span>
+            <span class="keyword-tag">Law Enforcement Analytics</span>
+        </div>
+    </div>
+</section>
+
+<section class="survey-section">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+        <div>
+            <h2>Data Sources & Analytics</h2>
+            <p>Police crime records, FIR and incident reports, Socio-economic data, Demographic and census data, Weather
+                and temporal data, Social media and open data portals.</p>
+            <h2 style="margin-top: 2rem;">Challenges</h2>
+            <p>Data imbalance, Noisy and missing data, Bias in historical records, Privacy and ethical concerns, Model
+                transparency requirements.</p>
+        </div>
+        <div>
+            <div class="glass-card"
+                style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;">Core Contributions</h3>
+                <ul style="color: var(--text-muted); padding-left: 1.5rem;">
+                    <li>Taxonomy of crime prediction models</li>
+                    <li>Critique of black-box limitations</li>
+                    <li>Survey of post-hoc explainability (SHAP, LIME)</li>
+                    <li>Framework for ethical AI in policing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="survey-section">
+    <div class="glass-card" style="text-align: center;">
+        <h2>Methodological Landscape</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem;">
+            <div style="padding: 1rem; border-right: 1px solid var(--glass-border);">
+                <h4 style="color: var(--accent);">Statistical</h4>
+                <p style="font-size: 0.9rem;">Linear Regression, ARIMA, Poisson</p>
+            </div>
+            <div style="padding: 1rem; border-right: 1px solid var(--glass-border);">
+                <h4 style="color: var(--accent);">Classical ML</h4>
+                <p style="font-size: 0.9rem;">Random Forest, SVM, XGBoost</p>
+            </div>
+            <div style="padding: 1rem; border-right: 1px solid var(--glass-border);">
+                <h4 style="color: var(--accent);">Deep Learning</h4>
+                <p style="font-size: 0.9rem;">CNN, LSTM, GNN</p>
+            </div>
+            <div style="padding: 1rem;">
+                <h4 style="color: var(--accent);">Explainable</h4>
+                <p style="font-size: 0.9rem;">LIME, SHAP, Attention, EBM</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
